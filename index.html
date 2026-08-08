@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopVerse | Online Shopping</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Shop<span>Verse</span></a>
+      <nav class="nav-links">
+        <a href="#products">Shop</a>
+        <a href="#deals">Deals</a>
+        <a href="#categories">Categories</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" title="Search" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartToggle" title="Cart" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="text" id="searchInput" placeholder="Search products, e.g. headphones..." aria-label="Search products">
+        <span id="searchClear" class="search-clear" title="Clear">x</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge">New Season 2026</span>
+        <h1>Upgrade Your Lifestyle,<br>One Click Away</h1>
+        <p>Grab premium gadgets and fashion at unbeatable prices. Free shipping on orders over $99.</p>
+        <div class="hero-cta">
+          <a href="#products" class="btn btn-primary">Shop Now</a>
+          <a href="#deals" class="btn btn-ghost">View Deals</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="images/products/electronics/wireless-headphones.jpg" alt="Featured product - headphones">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Categories ===== -->
+  <section class="container section" id="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card" data-cat="Electronics"><span>📱</span><p>Electronics</p></div>
+      <div class="category-card" data-cat="Fashion"><span>👕</span><p>Fashion</p></div>
+      <div class="category-card" data-cat="Footwear"><span>👟</span><p>Footwear</p></div>
+      <div class="category-card" data-cat="Accessories"><span>🕶️</span><p>Accessories</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Products ===== -->
+  <section class="container section" id="products">
+    <div class="section-head">
+      <h2 class="section-title">Featured Products</h2>
+      <select id="sortSelect" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JavaScript -->
+    </div>
+  </section>
+
+  <!-- ===== Deals banner ===== -->
+  <section class="deals container" id="deals">
+    <div class="deals-inner">
+      <div>
+        <h2>Summer Mega Sale</h2>
+        <p>Up to <strong>40% OFF</strong> on selected items. Limited time only!</p>
+      </div>
+      <a href="#products" class="btn btn-light">Explore Deals</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="logo">Shop<span>Verse</span></h3>
+        <p>Your one-stop destination for quality products at great prices.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#products">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#deals">Deals</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>support@shopverse.com</p>
+        <p>+1 (555) 123-4567</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ShopVerse. All rights reserved. Front-end demo project.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Cart Drawer ===== -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Your Cart <span id="cartTitleCount">(0)</span></h2>
+      <button class="icon-btn" id="cartClose" title="Close">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <img src="images/bag.svg" alt="Empty cart">
+        <p>Your cart is empty</p>
+        <button class="btn btn-primary" id="continueShopping">Continue Shopping</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="subtotal">$0.00</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Shipping</span>
+        <span id="shippingFee">$0.00</span>
+      </div>
+      <div class="cart-total-row total">
+        <span>Total</span>
+        <span id="totalPrice">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ===== Checkout Modal ===== -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="icon-btn modal-close" id="modalClose" title="Close">✕</button>
+      <h2>Checkout</h2>
+      <p class="modal-sub">Enter your details to place the order.</p>
+
+      <form id="checkoutForm" novalidate>
+        <div class="step">
+          <h3><span class="step-num">1</span> Shipping Details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="John Doe" required>
+              <small class="error" id="errName"></small>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" placeholder="+1 555 000 0000" required>
+              <small class="error" id="errPhone"></small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="john@example.com" required>
+            <small class="error" id="errEmail"></small>
+          </div>
+          <div class="form-group">
+            <label for="address">Address *</label>
+            <input type="text" id="address" placeholder="Street, City, State, ZIP" required>
+            <small class="error" id="errAddress"></small>
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="step-num">2</span> Payment Method</h3>
+          <div class="pay-methods">
+            <label class="pay-method">
+              <input type="radio" name="payMethod" value="card" checked>
+              <span>💳 Card</span>
+            </label>
+            <label class="pay-method">
+              <input type="radio" name="payMethod" value="upi">
+              <span>📱 UPI</span>
+            </label>
+            <label class="pay-method">
+              <input type="radio" name="payMethod" value="cod">
+              <span>💵 Cash on Delivery</span>
+            </label>
+          </div>
+
+          <div id="cardFields">
+            <div class="form-group">
+              <label for="cardNumber">Card Number *</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+              <small class="error" id="errCard"></small>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cardName">Name on Card *</label>
+                <input type="text" id="cardName" placeholder="JOHN DOE">
+                <small class="error" id="errCardName"></small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expiry">Expiry *</label>
+                <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                <small class="error" id="errExpiry"></small>
+              </div>
+              <div class="form-group">
+                <label for="cvv">CVV *</label>
+                <input type="text" id="cvv" placeholder="123" maxlength="4">
+                <small class="error" id="errCvv"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="upiFields">
+            <label for="upiId">UPI ID *</label>
+            <input type="text" id="upiId" placeholder="name@upi">
+            <small class="error" id="errUpi"></small>
+          </div>
+
+          <div class="form-group hidden" id="codNote">
+            <p class="note">You will pay cash when your order is delivered. No advance payment needed.</p>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row"><span>Items</span><span id="summaryItems">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">$0.00</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="summaryShipping">$0.00</span></div>
+          <div class="summary-row total"><span>Total</span><span id="summaryTotal">$0.00</span></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Success Modal ===== -->
+  <div class="modal" id="successModal" aria-hidden="true">
+    <div class="modal-box success-box">
+      <div class="success-icon">&#10003;</div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for shopping with ShopVerse.</p>
+      <div class="order-id-box">
+        <span>Order ID</span>
+        <strong id="orderId">#SV000000</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="doneBtn">Continue Shopping</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
